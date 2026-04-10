@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇵🇹 민진 & 성빈의 포르투갈 여행</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF4;
+    --terracotta: #C4622D;
+    --terracotta-light: #E8896A;
+    --gold: #C9974A;
+    --gold-light: #E8C17A;
+    --navy: #1C2B4A;
+    --navy-light: #2D4070;
+    --sage: #7A8C6A;
+    --tile-blue: #2E6B8A;
+    --tile-blue-light: #4A8FAD;
+    --text-dark: #2A2018;
+    --text-mid: #5C4A3A;
+    --text-light: #8C7A6A;
+    --border: #DDD0BC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 40%, var(--tile-blue) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(201,151,74,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(196,98,45,0.1) 0%, transparent 50%);
+  }
+
+  .tile-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #fff 0px, #fff 1px, transparent 1px, transparent 20px
+    ), repeating-linear-gradient(
+      -45deg,
+      #fff 0px, #fff 1px, transparent 1px, transparent 20px
+    );
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,151,74,0.2);
+    border: 1px solid rgba(201,151,74,0.4);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    font-weight: 500;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    color: #fff;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold-light);
+    font-weight: 700;
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .scroll-hint span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollAnim 2s infinite;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(28,43,74,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,151,74,0.2);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 0;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  nav a:hover {
+    color: #fff;
+    background: rgba(201,151,74,0.15);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--navy);
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+
+  /* ── ROUTE OVERVIEW ── */
+  .route-section {
+    background: var(--navy);
+    padding: 80px 24px;
+  }
+
+  .route-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .route-section .section-label { color: var(--gold-light); }
+  .route-section .section-title { color: #fff; }
+
+  .route-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .route-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,151,74,0.2);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .route-card:hover {
+    background: rgba(201,151,74,0.1);
+    border-color: rgba(201,151,74,0.5);
+    transform: translateY(-4px);
+  }
+
+  .route-day {
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .route-city {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .route-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .route-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(201,151,74,0.4);
+    font-size: 20px;
+    padding-top: 28px;
+  }
+
+  /* ── MAP EMBED ── */
+  .map-section { background: var(--warm-white); padding: 80px 24px; }
+  .map-inner { max-width: 1100px; margin: 0 auto; }
+
+  .map-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    height: 480px;
+    background: #e8e0d5;
+    position: relative;
+  }
+
+  .map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ── ITINERARY ── */
+  .itinerary-section { background: var(--warm-white); }
+
+  .day-block {
+    border-left: 2px solid var(--border);
+    margin-left: 24px;
+    padding-left: 32px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .day-dot {
+    position: absolute;
+    left: -9px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    border: 3px solid var(--warm-white);
+    box-shadow: 0 0 0 2px var(--terracotta);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--terracotta);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  .time-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .time-slot {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .time-label {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+    padding-top: 3px;
+    white-space: nowrap;
+  }
+
+  .time-content {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: box-shadow 0.2s;
+  }
+
+  .time-content:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .time-place {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .time-note {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    margin-right: 4px;
+    margin-bottom: 6px;
+  }
+
+  .tag-food { background: #FFF0E8; color: var(--terracotta); }
+  .tag-sight { background: #E8F0FF; color: var(--tile-blue); }
+  .tag-tip { background: #FFFBE8; color: var(--gold); border: 1px solid var(--gold-light); }
+  .tag-must { background: var(--terracotta); color: #fff; }
+
+  /* ── FOOD GUIDE ── */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .food-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+  }
+
+  .food-card:hover {
+    border-color: var(--terracotta-light);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(196,98,45,0.08);
+  }
+
+  .food-emoji { font-size: 32px; margin-bottom: 12px; display: block; }
+  .food-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy); margin-bottom: 6px; }
+  .food-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+  .food-where { font-size: 12px; color: var(--terracotta); margin-top: 10px; font-weight: 500; }
+
+  /* ── BUDGET ── */
+  .budget-section { background: var(--navy); padding: 80px 24px; }
+  .budget-inner { max-width: 1100px; margin: 0 auto; }
+  .budget-section .section-label { color: var(--gold-light); }
+  .budget-section .section-title { color: #fff; }
+
+  .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .budget-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: background 0.2s;
+  }
+
+  .budget-card:hover { background: rgba(255,255,255,0.1); }
+
+  .budget-icon { font-size: 24px; margin-bottom: 10px; }
+  .budget-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px; letter-spacing: 0.5px; }
+  .budget-amount { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold-light); font-weight: 700; }
+  .budget-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+  .budget-total {
+    background: linear-gradient(135deg, rgba(201,151,74,0.15), rgba(196,98,45,0.1));
+    border: 1px solid rgba(201,151,74,0.3);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .budget-total-label { font-size: 16px; color: rgba(255,255,255,0.7); }
+  .budget-total-num { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold-light); }
+  .budget-total-sub { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  /* ── TICKETS ── */
+  .tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .ticket-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .ticket-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .ticket-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ticket-name { font-weight: 600; font-size: 15px; color: var(--text-dark); }
+  .ticket-urgent {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .urgent-high { background: #FFEBE8; color: #C0392B; }
+  .urgent-med { background: #FFF8E8; color: #C97A1A; }
+  .urgent-low { background: #E8F5E8; color: #27AE60; }
+
+  .ticket-body { padding: 14px 20px; }
+  .ticket-detail { font-size: 13px; color: var(--text-mid); margin-bottom: 6px; line-height: 1.5; }
+  .ticket-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--tile-blue);
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── PACKING ── */
+  .packing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .packing-category {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .packing-cat-header {
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cat-comm { background: var(--navy); color: #fff; }
+  .cat-med { background: #2E7D62; color: #fff; }
+  .cat-beauty { background: #8B4B8B; color: #fff; }
+  .cat-tech { background: var(--tile-blue); color: #fff; }
+  .cat-money { background: var(--terracotta); color: #fff; }
+  .cat-misc { background: var(--sage); color: #fff; }
+
+  .packing-items { padding: 14px 18px; }
+
+  .packing-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ebe3;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+
+  .packing-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .check-box:hover { border-color: var(--terracotta); background: rgba(196,98,45,0.05); }
+  .check-box.checked { background: var(--terracotta); border-color: var(--terracotta); }
+  .check-box.checked::after { content: '✓'; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; height: 100%; }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: #f0ebe0; padding: 80px 24px; }
+  .timeline-inner { max-width: 900px; margin: 0 auto; }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--terracotta), var(--gold), var(--tile-blue));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -29px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--terracotta);
+    background: var(--terracotta);
+  }
+
+  .timeline-period {
+    font-size: 11px;
+    color: var(--terracotta);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .timeline-content {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  .timeline-actions { margin-top: 8px; }
+  .timeline-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-mid);
+    padding: 5px 0;
+    border-bottom: 1px solid #f0ebe3;
+  }
+  .timeline-action:last-child { border-bottom: none; }
+  .action-icon { font-size: 16px; }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .tip-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid var(--terracotta);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .tip-icon { font-size: 24px; margin-bottom: 10px; }
+  .tip-title { font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+  .tip-text { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 13px;
+  }
+
+  footer strong { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollAnim {
+    0% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+    100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 24px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero-stats { gap: 28px; }
+    .route-arrow { display: none; }
+    .time-slot { grid-template-columns: 64px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tile-pattern"></div>
+  <div class="hero-badge">✈ 2027년 5월 · 포르투갈 · 13박 14일</div>
+  <h1>Portugal<br><em>민진 & 성빈</em></h1>
+  <p class="hero-sub">리스본 · 신트라 · 알가르브 · 에보라 · 포르투</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">13</span>
+      <span class="hero-stat-label">박</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5</span>
+      <span class="hero-stat-label">도시</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">직항</span>
+      <span class="hero-stat-label">KE921</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5월</span>
+      <span class="hero-stat-label">최적 시즌</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#route">루트</a>
+    <a href="#map">지도</a>
+    <a href="#itinerary">일정</a>
+    <a href="#food">음식</a>
+    <a href="#accommodation">숙소</a>
+    <a href="#budget">예산</a>
+    <a href="#tickets">티켓</a>
+    <a href="#packing">준비물</a>
+    <a href="#timeline">예약 타임라인</a>
+    <a href="#tips">여행 꿀팁</a>
+  </div>
+</nav>
+
+<!-- ROUTE OVERVIEW -->
+<div class="route-section" id="route">
+  <div class="route-inner">
+    <div class="section-label">전체 루트</div>
+    <div class="section-title">14일 포르투갈 완전 정복</div>
+    <div class="route-grid">
+      <div class="route-card">
+        <div class="route-day">DAY 1</div>
+        <div class="route-city">인천 출발</div>
+        <div class="route-desc">KE921 직항<br>리스본 저녁 도착</div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-card">
+        <div class="route-day">DAY 2–4</div>
+        <div class="route-city">리스본</div>
+        <div class="route-desc">알파마 · 벨렝<br>시아두 · 타임아웃</div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-card">
+        <div class="route-day">DAY 5</div>
+        <div class="route-city">신트라 + 카스카이스</div>
+        <div class="route-desc">동화 궁전 + 해안 소도시<br>당일치기</div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-card">
+        <div class="route-day">DAY 6–8</div>
+        <div class="route-city">알가르브 (라고스)</div>
+        <div class="route-desc">보트투어 · 해변 · 일광욕<br>완전 휴양</div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-card">
+        <div class="route-day">DAY 9</div>
+        <div class="route-city">에보라</div>
+        <div class="route-desc">로마 신전 · 뼈 예배당<br>이동 중 반나절</div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-card">
+        <div class="route-day">DAY 10–11</div>
+        <div class="route-city">포르투</div>
+        <div class="route-desc">와이너리 · 렐루 서점<br>히베이라 강변</div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-card">
+        <div class="route-day">DAY 12–13</div>
+        <div class="route-city">리스본 복귀</div>
+        <div class="route-desc">마지막 저녁<br>KE922 귀국</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section" id="map">
+  <div class="map-inner">
+    <div class="section-label">이동 루트</div>
+    <div class="section-title">포르투갈 전체 여행 지도</div>
+    <div class="map-wrapper">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m52!1m12!1m3!1d3491534.0!2d-10.5!3d39.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m37!3e0!4m5!1s0xd19331a61e4f33b%3A0x400ebbde49036d0!2z66Oc66Gc68-o!5e0!3m2!1sko!2skr!4v1!4m5!1s0xd2230c1cc2e4f33%3A0xa250a86d7f5d5!2z7Ot17Lmo66y0!5e0!3m2!1sko!2skr!4v1!4m5!1s0x3a82dbe67419e49%3A0x1!2z7J2067CU7Iqk7JeI66y0!5e0!3m2!1sko!2skr!4v1!4m5!1s0xd2250ca61ccf83d%3A0x400ebbde49036e0!2z7JeI67Kk!5e0!3m2!1sko!2skr!4v1!4m5!1s0xd2465ada7d2c34f%3A0x400ebbde49036e0!2z7ZeY66y0!5e0!3m2!1sko!2skr!4v1!4m5!1s0xd606bef81aecde5%3A0x7f7e7b9e5e6b9a0a!2z7Y-s7ZWEEtuo!5e0!3m2!1sko!2skr!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p style="margin-top:14px; font-size:13px; color:var(--text-light); text-align:center;">
+      리스본 → 신트라 → 알가르브 → 에보라 → 포르투 → 리스본
+    </p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ITINERARY -->
+<section class="itinerary-section" id="itinerary">
+  <div class="section-label">세부 일정</div>
+  <div class="section-title">14일 하루하루 일정</div>
+
+  <!-- DAY 1 -->
+  <div class="day-block">
+    <div class="day-dot"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 1</span>
+      <span class="day-title">인천 출발 → 리스본 도착</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오후 1:10</div>
+        <div class="time-content">
+          <div class="time-place">✈ 인천공항 출발 (KE921)</div>
+          <div class="time-note">대한항공 직항 · 보잉787-9 · 비행시간 약 15시간 10분</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 8:10 현지</div>
+        <div class="time-content">
+          <div class="time-place">🏨 리스본 도착 · 숙소 체크인</div>
+          <div class="time-note">공항 → 시내 지하철 약 30분 (아에로포르투역). 첫날은 숙소 근처 로컬 식당에서 가볍게 저녁</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--tile-blue);box-shadow:0 0 0 2px var(--tile-blue)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 2</span>
+      <span class="day-title">리스본 ① 알파마 · 골목 · 전망대</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 8:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">☕ 아침</span>
+          <div class="time-place">로컬 카페에서 아침</div>
+          <div class="time-note">포르투갈식 아침 = 에스프레소(bica) + 토스트. 약 2€</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 9:30</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">🚋 28번 트램 탑승</div>
+          <div class="time-note">마르팀 모니즈 출발 · 오전 일찍 타야 덜 붐벼요. 창가 오른쪽 추천. 리스보아 카드로 무료</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 10:30</div>
+        <div class="time-content">
+          <span class="tag tag-sight">👁 관광</span>
+          <div class="time-place">🏘 알파마 지구 골목 산책</div>
+          <div class="time-note">리스본에서 가장 오래된 무어인 구역. 리스본 대성당(Sé) 외관 구경. 소매치기 주의!</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 12:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">🍽 맛집</span>
+          <div class="time-place">타베르나 살 그로쏘 (Taberna Sal Grosso)</div>
+          <div class="time-note">알파마 골목 타파스 명소. 문어 타파스 추천. 약 15~20€/인</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 2:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🌅 뷰</span>
+          <div class="time-place">전망대 투어 — 포르타스 두 솔 → 상 조르제 성</div>
+          <div class="time-note">성 입장료 약 15€. 뷰만 원하면 외부 미라두로에서 무료로 충분</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 4:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">☕ 카페</span>
+          <div class="time-place">알파마 골목 카페 휴식</div>
+          <div class="time-note">파스텔 드 나타(에그타르트) + 커피. 저녁은 기분 따라 자유롭게</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--tile-blue);box-shadow:0 0 0 2px var(--tile-blue)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 3</span>
+      <span class="day-title">리스본 ② 벨렝 지구 · 에그타르트 원조</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 9:30</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">🏛 제로니무스 수도원</div>
+          <div class="time-note">유네스코 세계유산. 입장료 약 10€. 오픈 직후 방문 필수. 내부 회랑 사진 포인트</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 11:00</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <span class="tag tag-food">🍮 먹거리</span>
+          <div class="time-place">파스테이스 드 벨렘 (Pastéis de Belém)</div>
+          <div class="time-note">1837년 원조 에그타르트. 따뜻할 때 바로 먹기. 시나몬 뿌려서. 개당 약 1.5€</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 12:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🗼 관광</span>
+          <div class="time-place">벨렝 탑 (Torre de Belém)</div>
+          <div class="time-note">수도원에서 도보 15분. 강변 산책하며 이동. 외관 포토존이 메인</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 1:00</div>
+        <div class="time-content">
+          <span class="tag tag-food">🐙 맛집</span>
+          <div class="time-place">벨렝 강변 레스토랑에서 점심</div>
+          <div class="time-note">그릴드 문어 or 바칼랴우(대구) 추천. 테주강 뷰 보면서 먹기</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 3:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🏭 감성</span>
+          <div class="time-place">LX 팩토리</div>
+          <div class="time-note">19세기 방직공장 개조 복합문화공간. 렐루 서점 스타일 서점 '레르 데바가르' 꼭 들르기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--tile-blue);box-shadow:0 0 0 2px var(--tile-blue)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 4</span>
+      <span class="day-title">리스본 ③ 시아두 · 카페 투어 · 쇼핑</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 9:00</div>
+        <div class="time-content">
+          <span class="tag tag-food">☕ 카페</span>
+          <div class="time-place">시아두 골목 카페 탐방 + 만테이가리아</div>
+          <div class="time-note">바삭하고 진한 크림의 현지인 강추 에그타르트. 파스테이스 드 벨렘과 비교 추천</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 10:30</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🛍 쇼핑</span>
+          <div class="time-place">시아두 거리 산책 + 기념품 쇼핑</div>
+          <div class="time-note">타일 소품, 생선 캔(디자인 예쁨), 코르크 제품. 로자 다스 콘세르버스 꼭 들르기</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 12:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">🍽 맛집</span>
+          <div class="time-place">타임아웃 마켓 (Time Out Market)</div>
+          <div class="time-note">여러 셰프·식당이 한 공간에. 문어밥, 해산물, 버거 등. 점심 피크 피해서 가기</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 4:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🌇 뷰</span>
+          <div class="time-place">산타 카타리나 전망대</div>
+          <div class="time-note">와인 한 병 사서 전망대에서 마시는 것이 리스본 로컬 문화. 무료 입장. 강 뷰 최고</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--sage);box-shadow:0 0 0 2px var(--sage)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 5</span>
+      <span class="day-title">신트라 + 카스카이스 당일치기</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 8:30</div>
+        <div class="time-content">
+          <div class="time-place">🚂 리스본 호시우역 → 신트라 출발</div>
+          <div class="time-note">편도 약 2.5€ · 40분. 오전 일찍 가야 줄이 짧아요</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 9:30</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">🏰 신트라 페나 궁전</div>
+          <div class="time-note">동화 속 화려한 색채 궁전. 입장료 약 14€. 사전 온라인 예약 필수! (parquesdesintra.pt)</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 12:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">🍰 먹거리</span>
+          <div class="time-place">신트라 마을 점심</div>
+          <div class="time-note">전통 과자 트라베세이루(Travesseiro) + 퀘이자다(Queijada) 꼭 먹기</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 2:00</div>
+        <div class="time-content">
+          <div class="time-place">🚂 신트라 → 카스카이스 이동</div>
+          <div class="time-note">기차 약 1시간. 해안 소도시 산책 + 골목 카페 + 해산물 저녁</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 6:00</div>
+        <div class="time-content">
+          <div class="time-place">🚂 카스카이스 → 리스본 복귀</div>
+          <div class="time-note">기차 약 40분</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--gold);box-shadow:0 0 0 2px var(--gold)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 6</span>
+      <span class="day-title">리스본 → 알가르브 (라고스) 이동</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오후 12:00</div>
+        <div class="time-content">
+          <div class="time-place">🚌 리스본 세트 히우스 버스터미널 → 라고스</div>
+          <div class="time-note">Rede Expressos 버스 · 약 3시간 · 편도 약 20€. rede-expressos.pt 사전 예약 추천</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">저녁</div>
+        <div class="time-content">
+          <div class="time-place">🏨 라고스 체크인 · 첫 저녁</div>
+          <div class="time-note">마리나 근처 해산물 레스토랑에서 저녁. 문어 구이 + 비뉴 베르드(청포도 와인) 첫 잔</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--gold);box-shadow:0 0 0 2px var(--gold)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 7</span>
+      <span class="day-title">알가르브 · 해안 동굴 보트 투어 + 도나 아나 해변</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 9:00</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">🚤 폰타 다 피에다데 보트 투어</div>
+          <div class="time-note">라고스 마리나 출발. 해안 동굴·절벽 탐험. 약 1~2시간 · 20~25€. 현지 당일 예약 가능</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 1:00</div>
+        <div class="time-content">
+          <span class="tag tag-food">🐟 맛집</span>
+          <div class="time-place">마리나 근처 해산물 점심</div>
+          <div class="time-note">갓 잡은 생선 구이. 바닷가 테라스 레스토랑</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 2:30~</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">🏖 프라이아 도나 아나 (해변)</div>
+          <div class="time-note">황금빛 절벽 + 청록색 바다. 라고스 대표 해변. 수영·일광욕. 오후 내내 여기서</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--gold);box-shadow:0 0 0 2px var(--gold)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 8</span>
+      <span class="day-title">알가르브 · 완전 휴양일 🌞</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">하루 종일</div>
+        <div class="time-content">
+          <div class="time-place">🏖 프라이아 두 카밀루 (카밀루 해변)</div>
+          <div class="time-note">계단 내려가면 나오는 아늑한 작은 해변. 도나 아나보다 조용해요. 스노클링·수영·일광욕. 오늘은 아무 계획 없이 쉬는 날 💤</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 9 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--sage);box-shadow:0 0 0 2px var(--sage)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 9</span>
+      <span class="day-title">라고스 → 에보라 (반나절) → 포르투 이동</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 9:00</div>
+        <div class="time-content">
+          <div class="time-place">🚌 라고스 → 에보라 버스 이동</div>
+          <div class="time-note">약 3~4시간 · 환승 1회</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 1:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">🍖 현지음식</span>
+          <div class="time-place">에보라 도착 · 알렌테주 전통 점심</div>
+          <div class="time-note">미가스(Migas) — 빵으로 만든 로컬 요리 + 돼지고기. 포르투갈 내륙 전통 맛</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 3:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🏛 유적</span>
+          <div class="time-place">에보라 구시가 산책</div>
+          <div class="time-note">디아나 신전(2000년 전 로마 유적) → 에보라 대성당 → 뼈 예배당(5천 명의 뼈로 장식, 입장료 약 5€)</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 6:00</div>
+        <div class="time-content">
+          <div class="time-place">🚌 에보라 → 포르투 이동</div>
+          <div class="time-note">버스+기차 약 3~4시간. 저녁 포르투 도착. 체크인 후 간단히 저녁</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 10 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--navy);box-shadow:0 0 0 2px var(--navy)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 10</span>
+      <span class="day-title">포르투 ① 구시가 + 와이너리 + 노을</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 9:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🚂 무료</span>
+          <div class="time-place">상 벤투 기차역</div>
+          <div class="time-note">세계에서 가장 아름다운 역. 아줄레주 타일 벽화가 갤러리 같아요. 입장 무료. 20분이면 충분</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 10:00</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">📚 렐루 서점 (Livraria Lello)</div>
+          <div class="time-note">세계 3대 아름다운 서점. 해리포터 계단 모티브. 입장료 약 8€. 오전 일찍 가야 덜 붐벼요</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 11:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🏰 뷰</span>
+          <div class="time-place">클레리구스 교회 & 타워</div>
+          <div class="time-note">포르투 구시가 전경 조망. 계단 200개. 뷰는 그만한 값어치</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 1:00</div>
+        <div class="time-content">
+          <span class="tag tag-food">🍽 맛집</span>
+          <div class="time-place">타파벤토 (Tapabento)</div>
+          <div class="time-note">상 벤투역 옆 포르투 소문난 맛집. 해산물 타파스·문어 요리 추천</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 2:30</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 필수</span>
+          <div class="time-place">🍷 칼렘 와이너리 투어 (Calem)</div>
+          <div class="time-note">동 루이스 다리 건너 빌라 노바 드 가이아. 와인 시음 + 투어 + 파두 공연 21€. 사전 예약 필수!</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 5:30</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🌅 노을</span>
+          <div class="time-place">동 루이스 다리 위에서 노을 감상</div>
+          <div class="time-note">다리 위층 보행 가능. 도우루강 + 포르투 구시가 야경 한눈에. 사진 포인트</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 11 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--navy);box-shadow:0 0 0 2px var(--navy)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 11</span>
+      <span class="day-title">포르투 ② 볼량 시장 + 강변 크루즈</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">오전 9:00</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🛒 시장</span>
+          <div class="time-place">볼량 시장 (Mercado do Bolhão)</div>
+          <div class="time-note">1839년 개장 전통 재래시장. 정어리 통조림·코르크·아줄레주 소품 기념품 쇼핑</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오전 11:00</div>
+        <div class="time-content">
+          <span class="tag tag-food">☕ 카페</span>
+          <div class="time-place">마제스틱 카페 (Café Majestic)</div>
+          <div class="time-note">1921년 오픈 클래식 카페. 관광지이지만 분위기만으로 한 번 가볼 만해요</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 12:30</div>
+        <div class="time-content">
+          <span class="tag tag-food">🥘 현지</span>
+          <div class="time-place">로컬 타스카에서 오늘의 메뉴 (prato do dia)</div>
+          <div class="time-note">약 8~10€에 음료+빵+메인+디저트. 포르투갈 로컬 식문화 제대로 체험</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 2:00</div>
+        <div class="time-content">
+          <span class="tag tag-must">✓ 추천</span>
+          <div class="time-place">🚢 도우루강 6다리 크루즈</div>
+          <div class="time-note">히베이라 선착장 출발 · 약 1시간 · 약 15€. 강 위에서 보는 포르투 전경이 또 달라요</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">오후 4:30</div>
+        <div class="time-content">
+          <span class="tag tag-sight">🏘 산책</span>
+          <div class="time-place">히베이라 지구 골목 산책</div>
+          <div class="time-note">알록달록 강변 건물들. 유네스코 세계유산 구역. 포르투 마지막 저녁 → 프란세지냐(포르투 명물 샌드위치) 꼭 먹기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 12-13 -->
+  <div class="day-block">
+    <div class="day-dot" style="background:var(--terracotta);box-shadow:0 0 0 2px var(--terracotta)"></div>
+    <div class="day-header">
+      <span class="day-num">DAY 12–13</span>
+      <span class="day-title">포르투 → 리스본 복귀 → 귀국</span>
+    </div>
+    <div class="time-slots">
+      <div class="time-slot">
+        <div class="time-label">DAY 12 오후 1:00</div>
+        <div class="time-content">
+          <div class="time-place">🚂 포르투 → 리스본 기차 (Alfa Pendular)</div>
+          <div class="time-note">약 3시간. 창밖 풍경 예뻐요. cp.pt 사전 예약 추천</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">DAY 12 저녁</div>
+        <div class="time-content">
+          <span class="tag tag-food">🍽 마지막 저녁</span>
+          <div class="time-place">리스본 마지막 저녁 식사</div>
+          <div class="time-note">가장 좋았던 맛집 다시 방문 or 못 간 곳 도전. 비뉴 베르드 마지막 잔</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">DAY 13 오전</div>
+        <div class="time-content">
+          <div class="time-place">마지막 에그타르트 + 기념품 마무리 쇼핑</div>
+          <div class="time-note">핑구 도세(Pingo Doce) 슈퍼마켓에서 포트와인·과자 면세 쇼핑</div>
+        </div>
+      </div>
+      <div class="time-slot">
+        <div class="time-label">DAY 13 오후 10:10</div>
+        <div class="time-content">
+          <span class="tag tag-must">✈ 귀국</span>
+          <div class="time-place">리스본 공항 출발 (KE922)</div>
+          <div class="time-note">리스본 22:10 출발 → 인천 다음날 19:10 도착. 공항 3시간 전 도착 권장</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOD GUIDE -->
+<section id="food">
+  <div class="section-label">음식 가이드</div>
+  <div class="section-title">포르투갈에서 꼭 먹어야 할 것들</div>
+  <div class="food-grid">
+    <div class="food-card">
+      <span class="food-emoji">🥧</span>
+      <div class="food-name">파스텔 드 나타</div>
+      <div class="food-desc">원조 에그타르트. 따뜻할 때 시나몬 뿌려 먹기. 파삭한 페이스트리 + 달콤한 커스터드</div>
+      <div class="food-where">↗ 파스테이스 드 벨렘 (리스본) · 만테이가리아 (리스본)</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🐙</span>
+      <div class="food-name">문어 구이 (Polvo)</div>
+      <div class="food-desc">포르투갈 최애 해산물. 올리브오일 + 마늘로 구운 문어. 어딜 가도 메뉴에 있어요</div>
+      <div class="food-where">↗ 리스본 알파마 · 포르투 히베이라 강변</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🐟</span>
+      <div class="food-name">바칼랴우 (Bacalhau)</div>
+      <div class="food-desc">염장 대구 요리. 포르투갈에서만 365가지 레시피가 있다는 국민 음식</div>
+      <div class="food-where">↗ 전국 모든 로컬 식당</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🥪</span>
+      <div class="food-name">프란세지냐 (Francesinha)</div>
+      <div class="food-desc">포르투 명물. 두꺼운 토스트 안에 고기 가득 + 치즈 + 매콤한 토마토 소스. 포르투에서만 먹을 수 있어요</div>
+      <div class="food-where">↗ 포르투 전 지역</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🍷</span>
+      <div class="food-name">포트와인 (Porto Wine)</div>
+      <div class="food-desc">발효 중 브랜디 첨가. 달콤하고 도수 높은 디저트 와인. 빌라 노바 드 가이아 와이너리 투어 추천</div>
+      <div class="food-where">↗ 칼렘 와이너리 (포르투)</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🌿</span>
+      <div class="food-name">비뉴 베르드 (Vinho Verde)</div>
+      <div class="food-desc">청포도로 만든 가볍고 상큼한 화이트 와인. 살짝 탄산감. 해산물과 환상의 페어링. 입문용으로 최고</div>
+      <div class="food-where">↗ 포르투갈 어느 식당이나</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🍱</span>
+      <div class="food-name">타파스 (Tapas)</div>
+      <div class="food-desc">문어·치즈·햄·빵 등 작은 안주. 바(Bar)에서 와인이나 맥주와 함께 가볍게</div>
+      <div class="food-where">↗ 알파마 골목 타베르나</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🍪</span>
+      <div class="food-name">트라베세이루 (Travesseiro)</div>
+      <div class="food-desc">신트라 전통 과자. 아몬드 크림 필링 + 바삭한 페이스트리. 신트라에서만 먹을 수 있어요</div>
+      <div class="food-where">↗ 신트라 마을 빵집</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACCOMMODATION -->
+<section id="accommodation">
+  <div class="section-label">숙소 가이드</div>
+  <div class="section-title">에어비앤비 추천 동네</div>
+  <div class="tickets-grid">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🏙 리스본 · 3박</div>
+        <span class="ticket-urgent urgent-high">예약 서두르기</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail"><strong>추천 동네:</strong> 알파마 or 시아두·바이루 알투</div>
+        <div class="ticket-detail">알파마 — 골목·파두·분위기 최고. 언덕 있음</div>
+        <div class="ticket-detail">시아두 — 카페·레스토랑 접근성 최고. 평지</div>
+        <div class="ticket-detail"><strong>예산:</strong> 2인 1박 약 10~15만원</div>
+        <div class="ticket-detail">검색키워드: "Alfama apartment terrace view"</div>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🏖 알가르브 라고스 · 2박</div>
+        <span class="ticket-urgent urgent-high">예약 서두르기</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail"><strong>추천 위치:</strong> 라고스 마리나 근처 or 도나 아나 도보권</div>
+        <div class="ticket-detail">마리나 근처 — 보트투어 바로 앞. 식당 풍부</div>
+        <div class="ticket-detail">대중교통 불편 → 시내 중심 위치 확인 필수</div>
+        <div class="ticket-detail"><strong>예산:</strong> 2인 1박 약 12~18만원</div>
+        <div class="ticket-detail">검색키워드: "Lagos apartment near marina"</div>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🌉 포르투 · 2박</div>
+        <span class="ticket-urgent urgent-med">여유 있게 예약</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail"><strong>추천 동네:</strong> 히베이라 지구 or 상 벤투역 근처</div>
+        <div class="ticket-detail">히베이라 — 강변 뷰. 포르투 감성 핵심</div>
+        <div class="ticket-detail">상 벤투 근처 — 이동 가장 편함</div>
+        <div class="ticket-detail"><strong>예산:</strong> 2인 1박 약 10~15만원</div>
+        <div class="ticket-detail">검색키워드: "Porto Ribeira apartment river view"</div>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🏙 귀국 전날 리스본 · 1박</div>
+        <span class="ticket-urgent urgent-low">나중에 예약</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail"><strong>추천 위치:</strong> 시아두 or 오리엔테역 근처</div>
+        <div class="ticket-detail">분위기 우선 → 시아두</div>
+        <div class="ticket-detail">공항 접근성 우선 → 오리엔테역 근처</div>
+        <div class="ticket-detail"><strong>예산:</strong> 2인 1박 약 10~15만원</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<div class="budget-section" id="budget">
+  <div class="budget-inner">
+    <div class="section-label">예산 정리</div>
+    <div class="section-title">2인 기준 여행 예상 비용</div>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="budget-icon">✈️</div>
+        <div class="budget-label">항공 (2인)</div>
+        <div class="budget-amount">300~400만원</div>
+        <div class="budget-sub">대한항공 KE921 직항 왕복</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">🏠</div>
+        <div class="budget-label">숙박 (13박)</div>
+        <div class="budget-amount">약 170만원</div>
+        <div class="budget-sub">평균 13만원/박 × 13박</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">🍽️</div>
+        <div class="budget-label">식비 (2인)</div>
+        <div class="budget-amount">130~160만원</div>
+        <div class="budget-sub">1인 4~6만원 × 13일 × 2인</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">🚌</div>
+        <div class="budget-label">도시 간 이동</div>
+        <div class="budget-amount">약 20~30만원</div>
+        <div class="budget-sub">버스·기차 왕복 전 구간</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">🎟️</div>
+        <div class="budget-label">입장료·투어</div>
+        <div class="budget-amount">약 20~30만원</div>
+        <div class="budget-sub">수도원·보트·와이너리 등</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">☕</div>
+        <div class="budget-label">카페·간식</div>
+        <div class="budget-amount">약 30만원</div>
+        <div class="budget-sub">하루 1~2만원 × 2인</div>
+      </div>
+    </div>
+    <div class="budget-total">
+      <div>
+        <div class="budget-total-label">2인 총 예상 비용</div>
+        <div class="budget-total-sub">항공 포함 기준 · 쇼핑 제외</div>
+      </div>
+      <div style="text-align:right">
+        <div class="budget-total-num">700~850만원</div>
+        <div class="budget-total-sub" style="color:rgba(255,255,255,0.5)">1인당 약 350~425만원</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TICKETS -->
+<section id="tickets">
+  <div class="section-label">예매 가이드</div>
+  <div class="section-title">티켓 & 교통 사전 예약</div>
+  <div class="tickets-grid">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">✈️ 대한항공 항공권</div>
+        <span class="ticket-urgent urgent-high">최우선</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 2026년 5~7월 오픈 직후</div>
+        <div class="ticket-detail">KE921 인천→리스본 (수·금·일 출발)</div>
+        <div class="ticket-detail">KE922 리스본→인천 (같은 요일)</div>
+        <a class="ticket-link" href="https://kr.koreanair.com" target="_blank">→ koreanair.com에서 예약</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🏰 신트라 페나 궁전</div>
+        <span class="ticket-urgent urgent-high">필수 사전예약</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 출발 2~4주 전</div>
+        <div class="ticket-detail">5월 성수기 당일 매진 빈번</div>
+        <div class="ticket-detail">입장료 약 14€ · 시간 슬롯 지정</div>
+        <a class="ticket-link" href="https://www.parquesdesintra.pt" target="_blank">→ parquesdesintra.pt</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🏛 제로니무스 수도원</div>
+        <span class="ticket-urgent urgent-med">사전예약 추천</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 출발 1~2주 전</div>
+        <div class="ticket-detail">입장료 약 10€</div>
+        <div class="ticket-detail">오픈 직후(9:30) 방문 추천</div>
+        <a class="ticket-link" href="https://patrimoniocultural.gov.pt" target="_blank">→ 포르투갈 문화유산청</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">📚 렐루 서점 (포르투)</div>
+        <span class="ticket-urgent urgent-med">사전예약 추천</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 출발 1~2주 전</div>
+        <div class="ticket-detail">입장료 약 8€ (책 구매시 차감)</div>
+        <div class="ticket-detail">입장 시간 슬롯 지정</div>
+        <a class="ticket-link" href="https://www.livrarialello.pt" target="_blank">→ livrarialello.pt</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🍷 칼렘 와이너리 투어</div>
+        <span class="ticket-urgent urgent-med">사전예약 추천</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 출발 1~2주 전</div>
+        <div class="ticket-detail">와인 시음 + 투어 + 파두 공연 21€</div>
+        <div class="ticket-detail">영어 투어 선택 · 시간대별 언어 다름</div>
+        <a class="ticket-link" href="https://www.calem.pt" target="_blank">→ calem.pt</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🚌 리스본 → 라고스 버스</div>
+        <span class="ticket-urgent urgent-med">1~2주 전 예약</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 출발 1~2주 전</div>
+        <div class="ticket-detail">Rede Expressos · 약 3시간 · 편도 약 20€</div>
+        <div class="ticket-detail">리스본 세트 히우스 터미널 출발</div>
+        <a class="ticket-link" href="https://www.rede-expressos.pt" target="_blank">→ rede-expressos.pt</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🚂 포르투 → 리스본 기차</div>
+        <span class="ticket-urgent urgent-med">1~2주 전 예약</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">📅 예약 시기: 출발 1~2주 전</div>
+        <div class="ticket-detail">Alfa Pendular · 약 3시간</div>
+        <div class="ticket-detail">조기 예매 할인 있음</div>
+        <a class="ticket-link" href="https://www.cp.pt" target="_blank">→ cp.pt (포르투갈 국철)</a>
+      </div>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-name">🚤 알가르브 보트 투어</div>
+        <span class="ticket-urgent urgent-low">현지에서도 OK</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail">현지 마리나에서 당일 예약 가능</div>
+        <div class="ticket-detail">약 20~25€ · 1~2시간 소요</div>
+        <div class="ticket-detail">사전 예약 원하면 마이리얼트립</div>
+        <a class="ticket-link" href="https://www.myrealtrip.com" target="_blank">→ 마이리얼트립</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div class="timeline-section" id="timeline">
+  <div class="timeline-inner">
+    <div class="section-label">예약 타임라인</div>
+    <div class="section-title">언제 무엇을 해야 하나</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--terracotta);box-shadow:0 0 0 2px var(--terracotta)"></div>
+        <div class="timeline-period">2026년 5~7월</div>
+        <div class="timeline-content">
+          <div class="timeline-actions">
+            <div class="timeline-action"><span class="action-icon">✈️</span> 대한항공 KE921 항공권 오픈 즉시 구매 (최우선)</div>
+            <div class="timeline-action"><span class="action-icon">🏠</span> 에어비앤비 전 구간 동시 예약 (5월 성수기 빨리 마감)</div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--gold);box-shadow:0 0 0 2px var(--gold)"></div>
+        <div class="timeline-period">2027년 4월 초</div>
+        <div class="timeline-content">
+          <div class="timeline-actions">
+            <div class="timeline-action"><span class="action-icon">🏰</span> 신트라 페나 궁전 온라인 예약 (parquesdesintra.pt)</div>
+            <div class="timeline-action"><span class="action-icon">🏛</span> 제로니무스 수도원 예약</div>
+            <div class="timeline-action"><span class="action-icon">📚</span> 렐루 서점 입장 슬롯 예약</div>
+            <div class="timeline-action"><span class="action-icon">🍷</span> 칼렘 와이너리 투어 예약 (calem.pt)</div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--sage);box-shadow:0 0 0 2px var(--sage)"></div>
+        <div class="timeline-period">2027년 4월 중순</div>
+        <div class="timeline-content">
+          <div class="timeline-actions">
+            <div class="timeline-action"><span class="action-icon">🚌</span> 리스본→라고스 버스 예약 (rede-expressos.pt)</div>
+            <div class="timeline-action"><span class="action-icon">🚂</span> 포르투→리스본 기차 예약 (cp.pt)</div>
+            <div class="timeline-action"><span class="action-icon">💳</span> 트래블월렛 or 트래블로그 카드 신청</div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--tile-blue);box-shadow:0 0 0 2px var(--tile-blue)"></div>
+        <div class="timeline-period">2027년 4월 말 ~ 5월 초</div>
+        <div class="timeline-content">
+          <div class="timeline-actions">
+            <div class="timeline-action"><span class="action-icon">📱</span> 유럽 유심 or eSIM 구매</div>
+            <div class="timeline-action"><span class="action-icon">💊</span> 의약품 구비 (소화제·지사제·두통약·멀미약)</div>
+            <div class="timeline-action"><span class="action-icon">☀️</span> 선크림 (SPF50+ 여러 개) + 애프터선</div>
+            <div class="timeline-action"><span class="action-icon">🔌</span> 유럽형 멀티 어댑터 + 보조배터리</div>
+            <div class="timeline-action"><span class="action-icon">💶</span> 유로 현금 환전 (약 20~30만원치)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PACKING -->
+<section id="packing">
+  <div class="section-label">준비물 체크리스트</div>
+  <div class="section-title">한국에서 미리 챙겨야 할 것들</div>
+  <div class="packing-grid">
+
+    <div class="packing-category">
+      <div class="packing-cat-header cat-comm">📱 통신</div>
+      <div class="packing-items">
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>유럽 유심 or eSIM (포르투갈 포함)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>eSIM 기기 지원 여부 사전 확인</div>
+      </div>
+    </div>
+
+    <div class="packing-category">
+      <div class="packing-cat-header cat-med">💊 의약품</div>
+      <div class="packing-items">
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>지사제 (정로환·스멕타)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>소화제 (훼스탈·베아제)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>두통약 (타이레놀)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>멀미약 (키미테) — 보트 투어 대비</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>밴드 + 상처연고</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>근육통 파스</div>
+      </div>
+    </div>
+
+    <div class="packing-category">
+      <div class="packing-cat-header cat-beauty">🧴 뷰티·위생</div>
+      <div class="packing-items">
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>선크림 SPF50+ 여러 개 (필수!)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>선스틱 (덧바르기용)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>애프터선 로션·젤 (해변 후 필수)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>SPF 립밤</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>모기 기피제</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>여행용 세면도구 세트</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>손 세정제·물티슈</div>
+      </div>
+    </div>
+
+    <div class="packing-category">
+      <div class="packing-cat-header cat-tech">🔌 전자기기</div>
+      <div class="packing-items">
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>유럽형 C타입 멀티 어댑터</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>보조배터리 (20,000mAh)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>여행용 멀티탭</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>목베개 (직항 15시간)</div>
+      </div>
+    </div>
+
+    <div class="packing-category">
+      <div class="packing-cat-header cat-money">💳 금융</div>
+      <div class="packing-items">
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>트래블월렛 or 트래블로그 카드</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>유로 현금 환전 (20~30만원치)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>해외 결제 가능 신용카드</div>
+      </div>
+    </div>
+
+    <div class="packing-category">
+      <div class="packing-cat-header cat-misc">🎒 기타</div>
+      <div class="packing-items">
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>압축팩 (귀국 기념품 대비)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>지퍼백 여러 장 (젖은 수영복용)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>슬림 크로스백 (소매치기 방지)</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>길들인 편한 운동화</div>
+        <div class="packing-item"><div class="check-box" onclick="toggleCheck(this)"></div>해변용 샌들·슬리퍼</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS -->
+<div style="background:#f0ebe0;padding:80px 24px;" id="tips">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">꿀팁 모음</div>
+    <div class="section-title">포르투갈 여행 필수 꿀팁</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🎫</div>
+        <div class="tip-title">리스보아 카드 구매</div>
+        <div class="tip-text">리스본 3일권 구매 시 트램·버스·지하철 무제한 + 주요 명소 입장 할인. 개별 구매보다 10만원 이상 절약 가능</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💶</div>
+        <div class="tip-title">포르투갈 물가</div>
+        <div class="tip-text">서유럽 중 저렴한 편. 에스프레소 약 1€, 에그타르트 약 1.5€, 로컬 식당 점심 8~12€, 슈퍼마켓(핑구 도세·컨티넨테)에서 장보면 더 저렴</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚋</div>
+        <div class="tip-title">28번 트램 꿀팁</div>
+        <div class="tip-text">오전 8~9시가 가장 덜 붐벼요. 사진 찍으려면 창가 오른쪽 자리. 리스보아 카드 있으면 무료 탑승</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎒</div>
+        <div class="tip-title">소매치기 주의</div>
+        <div class="tip-text">리스본 알파마·바이샤, 28번 트램 안이 소매치기 多. 슬림 크로스백 앞으로 착용. 뒷주머니 사용 금지</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌤</div>
+        <div class="tip-title">5월 날씨</div>
+        <div class="tip-text">리스본 낮 22~25도, 알가르브 25~28도. 강수량 적고 햇볕 강해요. 선크림 필수. 저녁엔 가벼운 겉옷 챙기기</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🗣</div>
+        <div class="tip-title">언어</div>
+        <div class="tip-text">포르투갈어가 공용어지만 관광지에서는 영어 대부분 통해요. 포르투갈어로 "오브리가두(남)/오브리가다(여)" — 감사합니다</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛒</div>
+        <div class="tip-title">슈퍼마켓 쇼핑</div>
+        <div class="tip-text">핑구 도세(Pingo Doce), 컨티넨테(Continente)가 포르투갈 대표 슈퍼. 포트와인·과자·생선 캔 기념품을 여기서 사면 훨씬 저렴</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔋</div>
+        <div class="tip-title">배터리 관리</div>
+        <div class="tip-text">하루 종일 구글맵 + 번역 + 사진 찍으면 배터리 빨리 닳아요. 보조배터리 20,000mAh는 필수. 멀티탭으로 숙소에서 한 번에 충전</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>🇵🇹 민진 & 성빈의 포르투갈 여행 · 2027년 5월</p>
+  <p style="margin-top:8px;">리스본 → 신트라 → 알가르브 → 에보라 → 포르투 → 리스본</p>
+  <p style="margin-top:16px; font-size:12px; opacity:0.5;">Boa viagem! 좋은 여행 되세요 ✨</p>
+</footer>
+
+<script>
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+
+  // Smooth scroll offset for sticky nav
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        const offset = 60;
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? '#fff' : '';
+      a.style.background = a.getAttribute('href') === `#${current}` ? 'rgba(201,151,74,0.2)' : '';
+    });
+  });
+</script>
+</body>
+</html>
